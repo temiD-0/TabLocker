@@ -1,6 +1,7 @@
 //A check for javascript success/failure
 const popheader = document.getElementById("test");
 popheader.textContent = "Welcome User";
+let numOfSelect = 0;
 
 async function showList() {
 	let snapshots = await chrome.storage.local.get("List");
@@ -17,7 +18,7 @@ async function showList() {
 	//showing list 
 	for (let i = 0; i < list.length; i++) {
 		document.getElementById("snapshotlist").innerHTML
-			+= "<li>" + (i + 1) + ". "+ list[i].snapshotname + "</li>";
+			+= "<li>" + list[i].snapshotname + "  Date: " + new Date (list[i].timeCreated).toLocaleDateString() + "</li>";
 	}
 }
 	
@@ -65,6 +66,36 @@ async function addSnapshot (snapshot) {
 		console.log(list[i]);
 	}
 }
+
+document.getElementById("snapshotlist").onclick = (event) => {
+	let named = document.getElementById("snapshotlist").children;
+	
+	//highlights the selected snapshot red
+	for (let i = 0; i < named.length; i++) {
+		if (named[i] === event.target) {
+			named[i].classList.add("selected");
+			numOfSelect = i;
+			
+			//makes the buttons visible at bottom now 
+			document.getElementById("restore").style.display = "inline-block";
+			document.getElementById("delete").style.display = "inline-block";
+		} else {
+			named[i].classList.remove("selected");
+		}
+	} 
+}
+
+
+document.getElementById("restore").onclick = async () => {
+	let snapshots = await chrome.storage.local.get("List");
+	let list = snapshots.List;
+	
+	//opening each tab in snapshot
+	for (let i = 0; i < list[numOfSelect].tabData.length; i++) {
+		chrome.tabs.create({ url: list[numOfSelect].tabData[i].url });
+	}
+}
+
 
 document.getElementById("save").onclick  = async (event) => {
 	event.preventDefault(); 

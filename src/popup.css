@@ -1,0 +1,15 @@
+#restore {
+  display: none;
+}
+
+#remove {
+  display: none;
+}
+#snapshotlist li {
+	cursor: pointer;
+	user-select: none;
+}
+
+#snapshotlist li.selected {
+	background-color: red;
+}
