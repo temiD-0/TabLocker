@@ -78,7 +78,6 @@ document.getElementById("snapshotlist").onclick = (event) => {
 			
 			//makes the buttons visible at bottom now 
 			document.getElementById("restore").style.display = "inline-block";
-			document.getElementById("delete").style.display = "inline-block";
 		} else {
 			named[i].classList.remove("selected");
 		}
