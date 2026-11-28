@@ -1,7 +1,27 @@
-//A check for function succes/failure
+//A check for javascript success/failure
 const popheader = document.getElementById("test");
-popheader.textContent = "Welcome User"; 
+popheader.textContent = "Welcome User";
 
+async function showList() {
+	let snapshots = await chrome.storage.local.get("List");
+	let list = snapshots.List;
+
+	//if no tab has been added yet
+	if (list === undefined) {
+		list = [];
+	}
+
+	 
+	document.getElementById("snapshotlist").innerHTML = "";
+
+	//showing list 
+	for (let i = 0; i < list.length; i++) {
+		document.getElementById("snapshotlist").innerHTML
+			+= "<li>" + (i + 1) + ". "+ list[i].snapshotname + "</li>";
+	}
+}
+	
+showList();
 
 async function getAllTabs() {
 	let queryOptions = { currentWindow: true };
@@ -53,6 +73,7 @@ document.getElementById("save").onclick  = async (event) => {
 
 		let snapshot = await createSnapshot(sname);
 		await addSnapshot(snapshot);
+		await showList();
 		const popheader = document.getElementById("test");
 		popheader.textContent = "Snapshot succesfully saved"; 
 
