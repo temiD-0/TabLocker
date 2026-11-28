@@ -78,6 +78,7 @@ document.getElementById("snapshotlist").onclick = (event) => {
 			
 			//makes the buttons visible at bottom now 
 			document.getElementById("restore").style.display = "inline-block";
+			document.getElementById("remove").style.display = "inline-block";
 		} else {
 			named[i].classList.remove("selected");
 		}
@@ -95,6 +96,25 @@ document.getElementById("restore").onclick = async () => {
 	}
 }
 
+document.getElementById("remove").onclick = async () => {
+	let snapshots = await chrome.storage.local.get("List");
+	let list = snapshots.List;
+
+	//making a new list excluding the selected snapshot
+	let newList = [];
+	for (let i = 0; i < list.length; i++) {
+		if (i !== numOfSelect) {
+			newList.push(list[i]);
+		}
+	}
+
+	await chrome.storage.local.set({ List: newList });
+	await showList();
+
+	//hiding buttons to make it look like the blank popup
+	document.getElementById("restore").style.display = "none";
+	document.getElementById("remove").style.display = "none";
+}
 
 document.getElementById("save").onclick  = async (event) => {
 	event.preventDefault(); 
