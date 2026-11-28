@@ -19,11 +19,27 @@ It first asks the user for a name for the snap shot. Then it takes all the open 
 
 ## Setup
 
-PENDING
+1. Clone repo to local machine - git clone https://github.com/you/TabLocker
+
+2. Go to chrome://extensions/
+
+3. Turn on developer mode(keep it on at all times)
+
+4. Select Load unpacked on the top left, and open the TabLocker folder 
+
+5. Access pop up in the extension section of chrome 
 
 ## Usage
 
-PENDING
+1. Type in the name for your snap shot and submit 
+
+2. Snapshot should be visible on list, click name to highlight wanted snapshot 
+
+3. Restore - Once snapshot is highlighted, find "restore" button and click to open all tabs in snapshot on current window
+
+3. Delete - Once snapshot is highlighted, find "remove" button and click to remove snapshot from list.
+
+4. click anywhere on window to close pop up
 
 ## Roadmap
 
